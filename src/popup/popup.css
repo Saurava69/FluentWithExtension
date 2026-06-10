@@ -1,0 +1,99 @@
+/* Popup chrome - inherits the same color tokens as the content theme,
+ * but redeclared on :root since the popup isn't inside a shadow root. */
+
+:root {
+  --fw-paper: #fbfaf7;
+  --fw-paper-2: #f3f0ea;
+  --fw-line: #e7e2d8;
+  --fw-ink: #161412;
+  --fw-ink-2: #3a3530;
+  --fw-mute: #807a72;
+  --fw-coral: #ec5a3b;
+  --fw-bad: #c0392b;
+  --fw-radius: 12px;
+  --fw-radius-sm: 8px;
+  --fw-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fw-paper: #1a1815;
+    --fw-paper-2: #25221d;
+    --fw-line: #34302a;
+    --fw-ink: #f4efe5;
+    --fw-ink-2: #c9c3b7;
+    --fw-mute: #8a8478;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  width: 340px;
+  font-family: var(--fw-font);
+  background: var(--fw-paper);
+  color: var(--fw-ink);
+  font-size: 13px;
+}
+
+.fw-pop { display: flex; flex-direction: column; min-height: 360px; }
+
+.fw-pop-header {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 14px; border-bottom: 1px solid var(--fw-line);
+}
+.fw-pop-mark {
+  width: 22px; height: 22px; background: var(--fw-coral); color: white;
+  display: grid; place-items: center; border-radius: 6px; font-weight: 800;
+}
+.fw-pop-mark--img {
+  background: transparent;
+  border-radius: 50%;
+  object-fit: contain;
+  display: block;
+}
+.fw-pop-brand { font-weight: 700; }
+.fw-pop-email { color: var(--fw-mute); font-size: 11px; }
+
+.fw-pop-section { padding: 12px 14px; }
+.fw-pop-section h2 {
+  margin: 0 0 6px; font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.05em; color: var(--fw-mute);
+}
+
+.fw-pop-recents {
+  list-style: none; padding: 0; margin: 0;
+  display: flex; flex-direction: column;
+  border-top: 1px solid var(--fw-line);
+}
+.fw-pop-recent {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 9px 14px; border-bottom: 1px solid var(--fw-line);
+}
+.fw-pop-recent-surface { font-weight: 500; }
+.fw-pop-recent-meta { color: var(--fw-mute); font-size: 11px; }
+
+.fw-pop-banner {
+  background: var(--fw-bad); color: white;
+  padding: 8px 12px; font-size: 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.fw-pop-banner button { background: white; color: var(--fw-bad); border: none;
+  padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; }
+
+.fw-pop-footer {
+  margin-top: auto;
+  display: flex; gap: 8px; padding: 10px 14px;
+  border-top: 1px solid var(--fw-line);
+}
+.fw-pop-btn {
+  flex: 1; background: var(--fw-paper-2); color: var(--fw-ink);
+  border: 1px solid var(--fw-line); padding: 7px 10px;
+  border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+  font-family: var(--fw-font);
+}
+.fw-pop-btn:hover { background: var(--fw-line); }
+.fw-pop-btn.primary { background: var(--fw-ink); color: var(--fw-paper); border-color: var(--fw-ink); }
+
+.fw-pop-empty { color: var(--fw-mute); padding: 20px 14px; text-align: center; font-size: 12px; }

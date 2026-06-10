@@ -1,0 +1,369 @@
+/* FluentWith extension — theme tokens.
+ *
+ * Manual mirror of the relevant variables in
+ * /src/app/globals.css (Next.js side). Keep in sync when colors change
+ * there. CSS variables live on :host so they're scoped to the shadow
+ * root only, never leaking into the page.
+ *
+ * The popover is light-by-default; pass class="dark" on the host to flip.
+ */
+
+:host {
+  --fw-paper: #fbfaf7;
+  --fw-paper-2: #f3f0ea;
+  --fw-line: #e7e2d8;
+  --fw-ink: #161412;
+  --fw-ink-2: #3a3530;
+  --fw-mute: #807a72;
+  --fw-coral: #ec5a3b;
+  --fw-coral-soft: #fbe6df;
+  --fw-bad: #c0392b;
+  --fw-good: #2d8f5d;
+
+  /* Brand gradient — pulled from the FluentWith logo glyph
+   * (public/fluentwithlogo.svg). The chip + popover header use these
+   * so the extension reads as the same product as the icon and the
+   * web app's mark. The coral above is kept for the legacy popover
+   * accents that haven't been re-skinned yet. */
+  --fw-brand-from: #1BA4DF;
+  --fw-brand-to: #202669;
+  --fw-brand-ink: #ffffff;
+
+  --fw-radius: 12px;
+  --fw-radius-sm: 8px;
+  --fw-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --fw-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.08);
+
+  --fw-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+:host(.dark) {
+  --fw-paper: #1a1815;
+  --fw-paper-2: #25221d;
+  --fw-line: #34302a;
+  --fw-ink: #f4efe5;
+  --fw-ink-2: #c9c3b7;
+  --fw-mute: #8a8478;
+  --fw-coral-soft: #3a1a13;
+  --fw-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button {
+  font-family: var(--fw-font);
+  cursor: pointer;
+}
+
+/* Icon-only selection chip.
+ *
+ * Earlier revision was a pill — gradient bg + "Look up" label + icon.
+ * Users flagged it as visually heavy (extension chrome bolted on the
+ * page). New shape: just the FluentWith icon, no background, no label.
+ * The button itself is reduced to a transparent hit-target around the
+ * icon; a soft drop-shadow on the icon keeps it readable on any page
+ * background, and a hover lift + brightness bump signal interactivity. */
+.fw-chip {
+  position: absolute;
+  pointer-events: auto;
+  display: block;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  line-height: 0;            /* prevent inline-baseline from adding stray pixels */
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
+  user-select: none;
+  /* Soft drop-shadow on the icon itself (rather than a box-shadow on
+   * a transparent button) — works regardless of the page background. */
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.18))
+          drop-shadow(0 2px 6px rgba(0, 0, 0, 0.12));
+}
+
+.fw-chip:hover {
+  transform: translate(-50%, -2px);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.22))
+          drop-shadow(0 4px 10px rgba(0, 0, 0, 0.16))
+          brightness(1.06);
+}
+
+.fw-chip-mark {
+  /* The PNG already includes its own circular plate, so we just size
+   * the box and let object-fit preserve the transparent margins. */
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  display: block;
+  background: transparent;
+  border-radius: 50%;
+}
+
+.fw-popover {
+  position: absolute;
+  pointer-events: auto;
+  width: 360px;
+  max-height: 480px;
+  background: var(--fw-paper);
+  color: var(--fw-ink);
+  border: 1px solid var(--fw-line);
+  border-radius: var(--fw-radius);
+  box-shadow: var(--fw-shadow);
+  font-family: var(--fw-font);
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.fw-popover-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid var(--fw-line);
+}
+
+.fw-popover-title {
+  flex: 1;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fw-popover-close {
+  background: transparent;
+  border: none;
+  color: var(--fw-mute);
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: var(--fw-radius-sm);
+}
+.fw-popover-close:hover {
+  background: var(--fw-paper-2);
+  color: var(--fw-ink);
+}
+
+.fw-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--fw-line);
+  background: var(--fw-paper-2);
+}
+
+.fw-tab {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 6px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fw-mute);
+  border-radius: var(--fw-radius-sm);
+}
+.fw-tab[aria-selected="true"] {
+  background: var(--fw-paper);
+  color: var(--fw-ink);
+  box-shadow: var(--fw-shadow-sm);
+}
+.fw-tab:hover:not([aria-selected="true"]) {
+  color: var(--fw-ink);
+}
+
+.fw-body {
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-height: 60px;
+}
+
+.fw-row { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
+.fw-headword { font-size: 17px; font-weight: 700; }
+.fw-pos { font-size: 11px; font-style: italic; color: var(--fw-mute); }
+.fw-ipa { font-family: ui-monospace, monospace; color: var(--fw-mute); font-size: 12px; }
+
+/* Inline speaker button next to the headword. Sits on the .fw-row so
+ * it shares the baseline alignment with the surrounding text. Color
+ * picks up var(--fw-mute) by default and shifts to coral on hover so
+ * it reads as interactive without screaming for attention. */
+.fw-speak-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--fw-mute);
+  border-radius: 50%;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.fw-speak-btn:hover {
+  background: var(--fw-paper-2);
+  color: var(--fw-coral);
+}
+.fw-speak-btn:active {
+  transform: scale(0.95);
+}
+
+.fw-def { line-height: 1.5; }
+.fw-example {
+  border-left: 2px solid var(--fw-coral);
+  padding: 4px 0 4px 8px;
+  color: var(--fw-ink-2);
+  font-style: italic;
+  font-size: 12px;
+}
+
+.fw-muted { color: var(--fw-mute); font-size: 12px; }
+.fw-attribution {
+  color: var(--fw-mute);
+  font-size: 11px;
+  margin-top: 4px;
+}
+.fw-attribution a { color: var(--fw-mute); }
+
+.fw-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--fw-line);
+  border-top-color: var(--fw-coral);
+  border-radius: 50%;
+  animation: fw-spin 0.8s linear infinite;
+  display: inline-block;
+  vertical-align: middle;
+}
+@keyframes fw-spin { to { transform: rotate(360deg); } }
+
+.fw-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-top: 1px solid var(--fw-line);
+  background: var(--fw-paper-2);
+  gap: 8px;
+}
+
+/* Sticky save footer - sits below the tab body, full-width primary
+ * action. Distinct from .fw-footer (legacy split-row footer) so the
+ * two can co-exist without selectors fighting. */
+.fw-save-footer {
+  flex: 0 0 auto;
+  padding: 10px 12px;
+  border-top: 1px solid var(--fw-line);
+  background: var(--fw-paper-2);
+}
+
+.fw-save-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-family: var(--fw-font);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: background 0.15s ease, transform 0.08s ease;
+}
+.fw-save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.fw-save-btn:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.fw-save-btn--coral {
+  background: var(--fw-coral);
+  color: white;
+}
+
+.fw-save-btn--ghost {
+  background: var(--fw-paper);
+  color: var(--fw-ink);
+  border: 1px solid var(--fw-line);
+}
+.fw-save-btn--ghost:not(:disabled):hover {
+  background: var(--fw-line);
+}
+
+.fw-save-btn--success {
+  background: var(--fw-good, #2d8f5d);
+  color: white;
+}
+
+.fw-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--fw-ink);
+  color: var(--fw-paper);
+  border: none;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--fw-font);
+}
+.fw-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.fw-btn-secondary {
+  background: var(--fw-paper);
+  color: var(--fw-ink);
+  border: 1px solid var(--fw-line);
+}
+.fw-btn-coral {
+  background: var(--fw-coral);
+  color: white;
+}
+
+.fw-toast {
+  position: fixed;
+  pointer-events: auto;
+  background: var(--fw-ink);
+  color: var(--fw-paper);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: var(--fw-font);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: var(--fw-shadow);
+}
+
+.fw-error {
+  color: var(--fw-bad);
+  font-size: 12px;
+}
+
+.fw-translate-block {
+  background: var(--fw-paper-2);
+  padding: 10px 12px;
+  border-radius: var(--fw-radius-sm);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.fw-paraphrase {
+  background: var(--fw-coral-soft);
+  padding: 10px 12px;
+  border-radius: var(--fw-radius-sm);
+  font-size: 13px;
+  line-height: 1.4;
+}
